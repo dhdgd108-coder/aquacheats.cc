@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaCheats | Premium Rust Cheats</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #020202;
+    overflow-x: hidden;
+}
+
+/* 🌌 STAR CANVAS */
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* ✨ Glow text */
+.glow {
+    text-shadow: 0 0 20px rgba(0,212,255,0.6);
+}
+
+/* 🧊 Glass navbar */
+.glass {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+}
+
+/* 💳 Card */
+.card {
+    background: linear-gradient(145deg, #0a0a0a, #050505);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.4s;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #00d4ff;
+    box-shadow: 0 20px 60px rgba(0,212,255,0.15);
+}
+
+/* ⚡ Button ripple */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn span {
+    position: absolute;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 🎬 Fade animation */
+.fade-in {
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- NAV -->
+<nav class="glass fixed w-full top-0 z-50 px-6 py-4 flex justify-between items-center border-b border-white/5">
+    <h1 class="text-xl font-bold tracking-tight glow">
+        AQUA<span class="text-sky-400">CHEATS</span>
+    </h1>
+
+    <div class="hidden md:flex space-x-8 text-gray-400">
+        <a href="#" class="hover:text-white">Games</a>
+        <a href="#" class="hover:text-white">Status</a>
+        <a href="#" class="hover:text-white">Discord</a>
+    </div>
+
+    <button class="bg-white text-black px-5 py-2 rounded-full font-bold hover:bg-sky-400 transition">
+        LOGIN
+    </button>
+</nav>
+
+<!-- HERO -->
+<section class="text-center pt-40 pb-20 fade-in">
+    <h1 class="text-6xl md:text-7xl font-extrabold mb-6 glow">
+        Rust <span class="text-sky-400">Cheats</span>
+    </h1>
+    <p class="text-gray-400 max-w-xl mx-auto">
+        Undetected. Powerful. Premium. Take over Rust with next-gen tools.
+    </p>
+</section>
+
+<!-- PRODUCTS -->
+<section class="max-w-6xl mx-auto px-6 pb-32 fade-in">
+
+    <div class="flex justify-between mb-10 text-gray-400">
+        <span>1 Product Available</span>
+        <span>Sort: Popular</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- CARD -->
+        <div class="card p-6 rounded-2xl">
+
+            <div class="relative mb-6">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e"
+                     class="rounded-xl h-48 w-full object-cover opacity-80">
+
+                <div class="absolute top-3 left-3 text-xs px-3 py-1 bg-green-500/10 text-green-400 rounded-full border border-green-400/20">
+                    ● UNDETECTED
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-bold mb-3">Aqua Rust Internal</h2>
+
+            <div class="flex gap-2 mb-5 text-xs">
+                <span class="bg-white/5 px-2 py-1 rounded">EAC</span>
+                <span class="bg-white/5 px-2 py-1 rounded">WIN 10/11</span>
+            </div>
+
+            <ul class="space-y-2 text-gray-300 text-sm mb-6">
+                <li>✔ Aimbot & recoil control</li>
+                <li>✔ Player / Loot ESP</li>
+                <li>✔ HWID Spoofer</li>
+            </ul>
+
+            <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                <div>
+                    <p class="text-xs text-gray-500">Starting at</p>
+                    <p class="text-2xl font-bold">$4.99</p>
+                </div>
+
+                <button class="btn bg-sky-400 text-black px-5 py-2 rounded-lg font-bold">
+                    BUY
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center text-gray-500 py-10 border-t border-white/5">
+    © 2026 AquaCheats
+</footer>
+
+<!-- ⭐ STAR SCRIPT -->
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 200; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        speed: Math.random() * 0.5
+    });
+}
+
+function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "white";
+
+    stars.forEach(star => {
+        star.y += star.speed;
+
+        if (star.y > canvas.height) {
+            star.y = 0;
+        }
+
+        ctx.fillRect(star.x, star.y, star.size, star.size);
+    });
+
+    requestAnimationFrame(animateStars);
+}
+
+animateStars();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+/* 💥 BUTTON RIPPLE */
+document.querySelectorAll(".btn").forEach(button => {
+    button.addEventListener("click", function(e) {
+        const circle = document.createElement("span");
+        circle.style.left = e.offsetX + "px";
+        circle.style.top = e.offsetY + "px";
+        this.appendChild(circle);
+
+        setTimeout(() => circle.remove(), 600);
+    });
+});
+</script>
+
+</body>
+</html>
